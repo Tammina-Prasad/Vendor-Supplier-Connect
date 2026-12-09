@@ -225,7 +225,7 @@ catch(err){
               <img
                 className="my-product-image"
                 src={
-                  `http://localhost:5000${product.image_url}`
+                  product.image_url
                 }
                 alt={product.name}
                 onError={(e)=>{

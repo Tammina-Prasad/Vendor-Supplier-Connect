@@ -123,6 +123,8 @@ router.post(
   "SUPPLIER"
  ),
 
+ verifiedSupplier,
+
  productController
  .generateDescription
 

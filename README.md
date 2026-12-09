@@ -29,3 +29,11 @@ I also added search by meaning. For example, searching for **office stationery**
 - **Semantic search** — In `ai_service/`, install `requirements.txt` in a Python virtual environment and run `python -m uvicorn main:app --port 8000`. Run `npm run index:products` from `backend/` to index existing listings. The app can still search by keyword when the AI service is offline.
 - **Description drafts** — Copy `ai_service/.env.example` to `ai_service/.env` and add your `GROQ_API_KEY`.
 - **Checkout** — Cash on Delivery works without payment credentials. The optional Razorpay checkout uses Test Mode keys.
+
+## Deploy on Vercel
+
+Import the repository root as a Vercel Services project. Connect a fresh PostgreSQL database using `DATABASE_URL`, then apply `backend/src/schemas` and `backend/src/seedCategories.sql` in that order. Set `JWT_SECRET` in the project settings.
+
+Connect a public Vercel Blob store so suppliers can upload product photos. Vercel injects `BLOB_READ_WRITE_TOKEN`. The app accepts JPG, PNG, and WebP images up to 4 MB. Use a fresh demo database to keep local accounts and orders separate.
+
+The frontend and API share one domain. The backend reaches the private AI container through the `AI_SERVICE_URL` binding in `vercel.json`. Vercel supplies that value automatically. Add `GROQ_API_KEY` in the project settings to enable description drafts.

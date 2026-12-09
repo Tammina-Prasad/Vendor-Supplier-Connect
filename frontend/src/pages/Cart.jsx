@@ -265,7 +265,7 @@ async(productId)=>{
        <img
 
         src={
-         `http://localhost:5000${item.image_url}`
+         item.image_url
         }
 
         alt={

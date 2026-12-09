@@ -115,6 +115,18 @@ async function getOrderById(
 
 }
 
+async function getOrderForUser(orderId, user) {
+    const { rows } = await db.query(
+        `SELECT o.*
+         FROM orders o
+         JOIN vendors v ON v.id = o.vendor_id
+         JOIN suppliers s ON s.id = o.supplier_id
+         WHERE o.id = $1 AND (v.user_id = $2 OR s.user_id = $2 OR $3 = 'ADMIN')`,
+        [orderId, user.id, user.role]
+    );
+    return rows[0];
+}
+
 async function updateStatus(
     orderId,
     status
@@ -189,6 +201,7 @@ async function markDelivered(
 }
 
 module.exports = {
+    getOrderForUser,
 
     createOrder,
 

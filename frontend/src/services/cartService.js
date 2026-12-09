@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const BASE_URL =
-"http://localhost:5000/api/cart";
+"/api/cart";
 
 export const getCart =
 (token)=>{

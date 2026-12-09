@@ -82,4 +82,11 @@ app.use(
  adminRoutes
 );
 
+app.use((error, req, res, next) => {
+ if (error.code === "LIMIT_FILE_SIZE") {
+  return res.status(413).json({ message: "Product images must be 4 MB or smaller." });
+ }
+ return next(error);
+});
+
 module.exports = app;

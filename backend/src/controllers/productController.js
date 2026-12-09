@@ -1,3 +1,4 @@
+const { saveProductImage } = require("../services/productImages");
 const Product =
 require("../models/productModel");
 
@@ -97,10 +98,7 @@ async function createProduct(
 
         }
 
-        const imageUrl =
-            req.file
-                ? `/uploads/products/${req.file.filename}`
-                : null;
+        const imageUrl = await saveProductImage(req.file);
 
         const product =
             await Product.createProduct(
@@ -134,7 +132,7 @@ async function createProduct(
     }
     catch (err) {
 
-        res.status(500)
+        res.status(err.status || 500)
             .json({
                 message:
                     err.message
@@ -216,15 +214,9 @@ async function updateProduct(
 
         } = req.body;
 
-        let imageUrl =
-            existingProduct.image_url;
-
-        if (req.file) {
-
-            imageUrl =
-                `/uploads/products/${req.file.filename}`;
-
-        }
+        const imageUrl = req.file
+            ? await saveProductImage(req.file)
+            : existingProduct.image_url;
 
         const updatedProduct =
             await Product.updateProduct(
@@ -263,7 +255,7 @@ async function updateProduct(
     }
     catch (err) {
 
-        res.status(500)
+        res.status(err.status || 500)
             .json({
                 message:
                     err.message

@@ -20,9 +20,7 @@ async function getOrderDetails(
 
         const order =
         await Order
-        .getOrderById(
-            req.params.id
-        );
+        .getOrderForUser(req.params.id, req.user);
 
         if(!order){
 

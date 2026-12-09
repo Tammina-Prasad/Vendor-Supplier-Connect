@@ -212,7 +212,7 @@ function Products(){
         <img
 
          src={
-          `http://localhost:5000${product.image_url}`
+          product.image_url
          }
 
          alt={
