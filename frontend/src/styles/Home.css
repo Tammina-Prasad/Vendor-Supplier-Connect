@@ -1,0 +1,156 @@
+.home-hero {
+  background: #eef5ff;
+}
+
+.home-hero-inner,
+.home-section {
+  width: min(100% - 48px, 1160px);
+  margin-inline: auto;
+}
+
+.home-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding-block: clamp(28px, 5vw, 64px);
+}
+
+.home-intro h1 {
+  max-width: 15ch;
+  color: #172554;
+  font-size: clamp(32px, 4.8vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.home-intro p {
+  max-width: 46ch;
+  margin-block: 18px 24px;
+  color: #475569;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.55;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 15px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: white;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.home-button-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.home-button:hover {
+  background: #dbeafe;
+}
+
+.home-button-primary:hover {
+  background: #1d4ed8;
+}
+
+.home-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #dbeafe;
+}
+
+.home-section {
+  padding-block: 32px;
+  scroll-margin-top: 16px;
+}
+
+.home-section h2 {
+  margin-bottom: 18px;
+  text-align: center;
+  color: #172554;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.home-features,
+.home-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-features article {
+  padding: 21px 16px;
+  border: 1px solid #dbe4ef;
+  border-top: 3px solid #93b9fa;
+  border-radius: 10px;
+  background: white;
+  text-align: center;
+}
+
+.home-section h3 {
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+
+.home-section p {
+  color: #475569;
+  line-height: 1.5;
+}
+
+.home-process {
+  padding-top: 10px;
+  padding-bottom: 42px;
+}
+
+.home-steps {
+  list-style-position: inside;
+}
+
+.home-steps li {
+  padding: 16px;
+  border-radius: 10px;
+  background: #eef5ff;
+}
+
+.home-steps li::marker {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.home-steps h3 {
+  display: inline;
+}
+
+.home-steps p {
+  margin-top: 6px;
+}
+
+@media (max-width: 720px) {
+  .home-hero-inner,
+  .home-section {
+    width: calc(100% - 32px);
+  }
+
+  .home-hero-inner,
+  .home-features,
+  .home-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .home-intro h1 {
+    max-width: 20ch;
+  }
+}
