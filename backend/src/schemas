@@ -1,0 +1,215 @@
+CREATE TABLE users(
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    name VARCHAR(100) NOT NULL,
+
+    email VARCHAR(255)
+    UNIQUE NOT NULL,
+
+    password_hash TEXT NOT NULL,
+
+    role VARCHAR(20) NOT NULL,
+
+    created_at TIMESTAMP
+    DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE vendors(
+
+    id UUID PRIMARY KEY
+    DEFAULT gen_random_uuid(),
+
+    user_id UUID UNIQUE NOT NULL,
+
+    shop_name VARCHAR(255),
+
+    phone VARCHAR(20),
+
+    FOREIGN KEY(user_id)
+    REFERENCES users(id)
+    ON DELETE CASCADE
+);
+CREATE TABLE suppliers(
+
+    id UUID PRIMARY KEY
+    DEFAULT gen_random_uuid(),
+
+    user_id UUID UNIQUE NOT NULL,
+
+    company_name VARCHAR(255),
+
+    gst_number VARCHAR(50),
+
+    phone VARCHAR(20),
+
+    status VARCHAR(20)
+    DEFAULT 'PENDING',
+
+    FOREIGN KEY(user_id)
+    REFERENCES users(id)
+    ON DELETE CASCADE
+);
+CREATE TABLE categories(
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE products(
+
+    id UUID PRIMARY KEY
+    DEFAULT gen_random_uuid(),
+
+    supplier_id UUID NOT NULL,
+
+    category_id UUID NOT NULL,
+
+    name VARCHAR(255) NOT NULL,
+
+    description TEXT,
+    image_url TEXT,
+
+    price DECIMAL(10,2) NOT NULL,
+
+    stock INTEGER NOT NULL,
+
+    unit VARCHAR(20) NOT NULL,
+
+    minimum_order_quantity INTEGER NOT NULL,
+
+    is_active BOOLEAN DEFAULT TRUE,
+
+    created_at TIMESTAMP
+    DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY(supplier_id)
+    REFERENCES suppliers(id),
+
+    FOREIGN KEY(category_id)
+    REFERENCES categories(id)
+);
+
+CREATE TABLE orders(
+
+    id UUID PRIMARY KEY
+    DEFAULT gen_random_uuid(),
+
+    vendor_id UUID NOT NULL,
+
+    supplier_id UUID NOT NULL,
+
+    total_amount DECIMAL(12,2)
+    NOT NULL,
+
+    status VARCHAR(30)
+    DEFAULT 'PENDING',
+
+    payment_status VARCHAR(30)
+    DEFAULT 'PENDING',
+
+    created_at TIMESTAMP
+    DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY(vendor_id)
+    REFERENCES vendors(id),
+
+    FOREIGN KEY(supplier_id)
+    REFERENCES suppliers(id)
+);
+CREATE TABLE order_items(
+
+    id UUID PRIMARY KEY
+    DEFAULT gen_random_uuid(),
+
+    order_id UUID NOT NULL,
+
+    product_id UUID NOT NULL,
+
+    quantity INTEGER NOT NULL,
+
+    unit_price DECIMAL(10,2)
+    NOT NULL,
+
+    line_total DECIMAL(12,2)
+    NOT NULL,
+
+    FOREIGN KEY(order_id)
+    REFERENCES orders(id),
+
+    FOREIGN KEY(product_id)
+    REFERENCES products(id)
+);
+CREATE TABLE carts(
+
+    id UUID PRIMARY KEY
+    DEFAULT gen_random_uuid(),
+
+    vendor_id UUID NOT NULL UNIQUE,
+
+    created_at TIMESTAMP
+    DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY(vendor_id)
+    REFERENCES vendors(id)
+);
+
+CREATE TABLE cart_items(
+
+    id UUID PRIMARY KEY
+    DEFAULT gen_random_uuid(),
+
+    cart_id UUID NOT NULL,
+
+    product_id UUID NOT NULL,
+
+    quantity INTEGER NOT NULL,
+
+    created_at TIMESTAMP
+    DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY(cart_id)
+    REFERENCES carts(id)
+    ON DELETE CASCADE,
+
+    FOREIGN KEY(product_id)
+    REFERENCES products(id)
+);
+
+CREATE TABLE product_embeddings(
+
+    product_id UUID
+    PRIMARY KEY
+
+    REFERENCES products(id)
+    ON DELETE CASCADE,
+
+    embedding JSONB NOT NULL,
+
+    created_at TIMESTAMP
+    DEFAULT CURRENT_TIMESTAMP
+
+);
+
+ALTER TABLE cart_items
+ADD CONSTRAINT unique_cart_product
+UNIQUE(cart_id, product_id);
+
+CREATE INDEX idx_products_supplier
+ON products(supplier_id);
+
+CREATE INDEX idx_orders_supplier
+ON orders(supplier_id);
+
+CREATE INDEX idx_orders_vendor
+ON orders(vendor_id);
+
+CREATE INDEX idx_order_items_order
+ON order_items(order_id);
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_method VARCHAR(24);
+
+CREATE TABLE IF NOT EXISTS checkout_payments (
+    provider_order_id TEXT PRIMARY KEY,
+    vendor_id UUID NOT NULL REFERENCES vendors(id),
+    cart_snapshot JSONB NOT NULL,
+    amount_paise BIGINT NOT NULL CHECK (amount_paise > 0),
+    completed_orders JSONB
+);
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_address TEXT;
