@@ -1,20 +1,31 @@
 # Vendor Supplier Connect
 
-Vendor Supplier Connect is a B2B marketplace for wholesale orders. Approved suppliers publish products, vendors choose quantities and check out with Cash on Delivery, and suppliers accept incoming orders. Acceptance updates available stock.
+I built this project around a simple idea: give vendors one place to find wholesale products and order from verified suppliers.
 
-## Project structure
+Suppliers list products with a price, available stock, and a minimum order quantity. Vendors can browse the catalog, choose quantities, and place a Cash on Delivery order with a delivery address. When a supplier accepts an order, the app updates the available stock.
 
-- `frontend/` uses React, Vite and React Router.
-- `backend/` uses Node.js, Express, PostgreSQL, JWT and bcrypt.
-- `ai_service/` uses FastAPI, Sentence Transformers and Groq.
+I also added search by meaning. For example, searching for **office stationery** can find a listing named **A4 sheet**. Suppliers can use Groq to draft a product description from the Add Product page.
 
-## Run locally
+## Tech stack
 
-1. Create an empty PostgreSQL database. Apply `backend/src/schemas` and then `backend/src/seedCategories.sql` using `psql -d YOUR_DATABASE -f PATH_TO_FILE`. For a database initialized with the earlier schema, use the additive `backend/src/checkoutSchema.sql` migration for the checkout fields.
-2. Copy `backend/.env.example` to `backend/.env` and provide the database settings and a strong `JWT_SECRET`. In `backend/`, run `npm ci` and `npm start`.
-3. In `frontend/`, run `npm ci` and `npm run dev`. Open the URL printed by Vite. The frontend expects the API at `http://localhost:5000`.
-4. To use the AI features, install `ai_service/requirements.txt` in a Python virtual environment. In `ai_service/`, run `python -m uvicorn main:app --host 127.0.0.1 --port 8000`. The first embedding request downloads the MiniLM model. Run `npm run index:products` from `backend/` to index existing products.
+- **Frontend** — React and Vite
+- **Backend** — Node.js, Express, PostgreSQL, and JWT authentication
+- **AI service** — Python, FastAPI, Sentence Transformers (MiniLM), and Groq
 
-AI descriptions are optional. Copy `ai_service/.env.example` to `ai_service/.env` and set `GROQ_API_KEY` to enable them. MiniLM semantic search works without a Groq key. Search falls back to keywords when the AI service is unavailable.
+## Run it locally
 
-Cash on Delivery works without payment credentials. Razorpay checkout is for Test Mode and requires test keys in `backend/.env`.
+1. Create a PostgreSQL database. From the repo root, run the schema and starter categories in this order.
+
+   ```sh
+   psql -d vendor_supplier_connect -f backend/src/schemas
+   psql -d vendor_supplier_connect -f backend/src/seedCategories.sql
+   ```
+
+2. In `backend/`, copy `.env.example` to `.env`, fill in the database settings and `JWT_SECRET`, then run `npm ci` and `npm start`. The API runs on port 5000 by default.
+3. In a second terminal, open `frontend/`, run `npm ci` and `npm run dev`, then open the URL Vite prints.
+
+## Optional AI and payment setup
+
+- **Semantic search** — In `ai_service/`, install `requirements.txt` in a Python virtual environment and run `python -m uvicorn main:app --port 8000`. Run `npm run index:products` from `backend/` to index existing listings. The app can still search by keyword when the AI service is offline.
+- **Description drafts** — Copy `ai_service/.env.example` to `ai_service/.env` and add your `GROQ_API_KEY`.
+- **Checkout** — Cash on Delivery works without payment credentials. The optional Razorpay checkout uses Test Mode keys.
