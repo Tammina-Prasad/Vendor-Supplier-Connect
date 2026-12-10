@@ -1,7 +1,7 @@
 import { Link }
 from "react-router-dom";
 
-import "../styles/supplierDashboard.css";
+import "../styles/SupplierDashboard.css";
 
 function SupplierDashboard(){
 
