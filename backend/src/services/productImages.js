@@ -31,15 +31,6 @@ async function saveProductImage(file) {
         return `/uploads/products/${filename}`;
     }
 
-    if (process.env.BLOB_READ_WRITE_TOKEN || process.env.VERCEL) {
-        if (!process.env.BLOB_READ_WRITE_TOKEN) {
-            throw Object.assign(new Error("Product image storage has not been configured."), { status: 503 });
-        }
-        const { put } = await import("@vercel/blob");
-        const blob = await put(`products/${filename}`, bytes, { access: "public", contentType });
-        return blob.url;
-    }
-
     await mkdir(folder, { recursive: true });
     await writeFile(path.join(folder, filename), bytes, { flag: "wx" });
     return `/uploads/products/${filename}`;
