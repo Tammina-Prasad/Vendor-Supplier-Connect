@@ -1,19 +1,5 @@
 const db = require("../config/db");
 
-async function getAllCategories(){
-
-    const result =
-    await db.query(
-        `
-        SELECT *
-        FROM categories
-        ORDER BY name
-        `
-    );
-
-    return result.rows;
-
-}
 async function createCategory(name) {
 
     const result = await db.query(
@@ -82,6 +68,5 @@ module.exports = {
     createCategory,
     getAllCategories,
     findCategoryById,
-    findCategoryByName,
-    getAllCategories
+    findCategoryByName
 };
