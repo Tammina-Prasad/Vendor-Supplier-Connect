@@ -37,3 +37,9 @@ Import the repository root as a Vercel Services project. Connect a fresh Postgre
 Connect a public Vercel Blob store so suppliers can upload product photos. Vercel injects `BLOB_READ_WRITE_TOKEN`. The app accepts JPG, PNG, and WebP images up to 4 MB. Use a fresh demo database to keep local accounts and orders separate.
 
 The frontend and API share one domain. The backend reaches the private AI container through the `AI_SERVICE_URL` binding in `vercel.json`. Vercel supplies that value automatically. Add `GROQ_API_KEY` in the project settings to enable description drafts.
+
+## Free Render demo
+
+Create a fresh Neon Free database and connect this repository as a Render Blueprint. Enter the Neon connection string as `DATABASE_URL` in Render. The Blueprint uses a single Free web service for React and Express. On first launch it initializes the database and adds the starter categories. PostgreSQL also stores uploaded product photos for this demo.
+
+The Render demo uses Cash on Delivery and keyword search. Run the separate Python service locally for semantic search and description drafts.

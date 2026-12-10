@@ -1,16 +1,18 @@
 require("dotenv").config();
 
-const app =
-require("./app");
+const app = require("./app");
+const initializeDatabase = require("./config/initializeDatabase");
 
-const PORT =
-process.env.PORT || 5000;
+async function start() {
+    if (process.env.INITIALIZE_DATABASE === "1") {
+        await initializeDatabase();
+    }
 
-app.listen(
- PORT,
- ()=>{
-  console.log(
-   `Server running on ${PORT}`
-  );
- }
-);
+    const port = process.env.PORT || 5000;
+    app.listen(port, "0.0.0.0", () => console.log(`Server running on ${port}`));
+}
+
+start().catch(error => {
+    console.error("Could not start the server:", error.message);
+    process.exit(1);
+});

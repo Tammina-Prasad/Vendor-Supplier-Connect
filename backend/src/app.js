@@ -38,6 +38,11 @@ app.use(
  )
 );
 
+app.get("/api/health", (req, res) => res.json({ status: "ok" }));
+if (process.env.PRODUCT_IMAGE_STORAGE === "postgres") {
+ app.get("/uploads/products/:filename", require("./services/productImages").serveStoredImage);
+}
+
 app.use(express.json());
 
 app.use(
@@ -81,6 +86,14 @@ app.use(
  "/api/admin",
  adminRoutes
 );
+
+if (process.env.SERVE_FRONTEND === "1") {
+ const frontend = path.join(__dirname, "../../frontend/dist");
+ app.use(express.static(frontend));
+ app.get(/^\/(?!api(?:\/|$)|uploads(?:\/|$))[^.]*$/, (req, res) => {
+  res.sendFile(path.join(frontend, "index.html"));
+ });
+}
 
 app.use((error, req, res, next) => {
  if (error.code === "LIMIT_FILE_SIZE") {
