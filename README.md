@@ -1,12 +1,21 @@
 # Vendor Supplier Connect
 
-[Open the live Render demo](https://vendor-supplier-connect.onrender.com/)
+[Try the live demo on Render](https://vendor-supplier-connect.onrender.com/)
 
-## Deploy on Render
+## Problem
 
-1. Create a PostgreSQL project on the Neon Free plan. In Neon, click **Connect** and copy the pooled connection string.
-2. In Render, choose **New → Blueprint**, select this repository on the `main` branch, and use the root `render.yaml`.
-3. Paste the Neon connection string into `DATABASE_URL` in Render. Select the **Free** plan and confirm the total is **$0/month** before deploying.
-4. When Render shows **Live**, open the service's `.onrender.com` link. The first startup creates the database tables and starter categories.
+Small vendors often have to contact several suppliers to check prices, stock, and minimum order quantities. Suppliers also need a way to keep track of incoming orders.
 
-The first visit after the service has been idle may take about a minute.
+## Solution
+
+I built a marketplace where verified suppliers list wholesale products and vendors can compare them, choose a quantity, and order with Cash on Delivery. Suppliers can accept orders from their dashboard, and the app then updates the available stock.
+
+The live demo uses keyword search. The local AI service adds search by meaning and can draft product descriptions.
+
+## Tech stack
+
+- **Frontend** — React and Vite
+- **Backend** — Node.js, Express, and JWT authentication
+- **Database** — PostgreSQL on Neon
+- **Local AI service** — Python, FastAPI, Sentence Transformers (MiniLM), and Groq
+- **Hosting** — Render
